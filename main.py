@@ -21,6 +21,10 @@ Rest here a second. This one asks nothing else of you.
 
 
 def main() -> None:
+    # The gate accepts only 1..1000 characters of real text; refuse to
+    # write anything outside that rather than submit an invalid entry.
+    assert 1 <= len(TEXT) <= 1000, f"entry text is {len(TEXT)} chars"
+    assert TEXT.strip(), "entry text is only whitespace"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
